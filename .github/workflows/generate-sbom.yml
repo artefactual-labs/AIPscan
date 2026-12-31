@@ -59,12 +59,12 @@ jobs:
           persist-credentials: false
       - name: Install Node.js
         if: ${{ matrix.scope != 'source' && !inputs.image }}
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .node-version
       - name: Install uv
         if: ${{ matrix.scope != 'source' && !inputs.image }}
-        uses: astral-sh/setup-uv@v10.3.2
+        uses: astral-sh/setup-uv@v10.4.2
       - name: Build production image
         if: ${{ matrix.scope != 'source' && !inputs.image }}
         run: make build-release-image
